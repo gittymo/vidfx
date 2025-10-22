@@ -258,7 +258,7 @@ bool VideoFileReadPacket(VIDEOFILE * video_file)
                 if (video_file->streams[i]->FrameHandler) {
                     if (avcodec_send_packet(video_file->streams[i]->codec_context, video_file->streams[i]->frame) == 0) {
                         while (avcod_received_frame(video_file->streams[i]->codec_context, video_file->streams[i]->frame) == 0) {
-                            video_file->streams[i]->FrameHandler(video_file);
+                            video_file->streams[i]->FrameHandler(video_file->streams[i]);
                         }                   
                     }
                 }
